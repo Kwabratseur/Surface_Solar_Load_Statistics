@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface Solar Load</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<nav id="guide" aria-label="Steps">
+  <h1><img src="icon.svg" alt="" width="28" height="28">Surface Solar Load</h1>
+  <ol id="steps"></ol>
+</nav>
+<main id="stage">
+  <section id="map" hidden aria-label="Map"><canvas tabindex="0" aria-label="World map. Click to choose a place, scroll to zoom, drag to move."></canvas><p class="hint">Click a place. Scroll to zoom, drag to move.</p></section>
+  <section id="scene" hidden aria-label="House in 3D"><canvas></canvas><div id="labels"></div><div id="tools"></div><div id="legend3d" hidden></div><div id="sky"></div></section>
+  <section id="page" hidden></section>
+</main>
+<div id="tip" role="status" hidden></div>
+</body>
+</html>
