@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "surface-solar-load-statistics"
+dynamic = ["version"]
+description = "Learn the cloud pattern of any place on earth and calculate the sun on windows, walls and solar panels, split into its parts"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jeroen van 't Ende" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+keywords = ["solar radiation", "irradiance", "windows", "solar panels", "building simulation", "KNMI", "Perez", "weather generator"]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+
+[project.urls]
+Homepage = "https://github.com/Kwabratseur/Surface_Solar_Load_Statistics"
+Issues = "https://github.com/Kwabratseur/Surface_Solar_Load_Statistics/issues"
+
+[project.scripts]
+solar-load = "surface_solar_load_statistics.app.server:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pvlib>=0.11"]           # pvlib: an independent calculation to compare with
+executables = ["pyinstaller>=6.0", "certifi"]
+
+[tool.hatch.version]
+path = "src/surface_solar_load_statistics/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/surface_solar_load_statistics"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "THIRD_PARTY.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,27 @@
+{
+  "name": "surface-solar-load",
+  "productName": "Surface Solar Load",
+  "version": "0.0.0",
+  "description": "The sun on your windows and solar panels, for any place on earth",
+  "homepage": "https://github.com/Kwabratseur/Surface_Solar_Load_Statistics",
+  "license": "MIT",
+  "author": "Kwabratseur <Kwabratseur@users.noreply.github.com>",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --publish never" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "io.github.kwabratseur.surfacesolarload",
+    "artifactName": "Surface-Solar-Load-${version}-${os}-${arch}.${ext}",
+    "publish": null,
+    "electronLanguages": ["en-US"],
+    "directories": { "output": "out" },
+    "files": ["main.js", "smoke.js", "loading.html", "icon.png"],
+    "extraResources": [{ "from": "../dist/engine/solar-load", "to": "engine" }],
+    "linux": { "target": ["AppImage", "rpm", "deb"], "executableName": "surface-solar-load", "category": "Science", "icon": "icon.png", "synopsis": "The sun on windows and solar panels" },
+    "mac": { "target": ["dmg", "zip"], "category": "public.app-category.utilities", "icon": "icon.png", "identity": "-", "hardenedRuntime": false, "gatekeeperAssess": false },
+    "win": { "target": ["nsis"], "icon": "icon.png" },
+    "nsis": { "oneClick": true, "perMachine": false },
+    "rpm": { "fpm": ["--rpm-rpmbuild-define=_build_id_links none"] }
+  }
+}
